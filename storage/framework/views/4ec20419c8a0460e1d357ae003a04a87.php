@@ -1,0 +1,14 @@
+<div class="form-grid">
+<div class="field"><label>��� ������ *</label><input name="name" value="<?php echo e(old('name',$product->name ?? '')); ?>" required maxlength="180" placeholder="��� ������"></div>
+<div class="field"><label>�����</label><select name="category_id"><option value="">���� ���</option><?php $__currentLoopData = $categories; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($category->id); ?>" <?php if(old('category_id',$product->category_id ?? '')==$category->id): echo 'selected'; endif; ?>><?php echo e($category->name); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></select></div>
+<div class="field"><label>��� ������ SKU</label><input name="sku" value="<?php echo e(old('sku',$product->sku ?? '')); ?>" placeholder="����: PRD-001"></div>
+<div class="field"><label>��������</label><input name="barcode" value="<?php echo e(old('barcode',$product->barcode ?? '')); ?>" placeholder="��� ��������"></div>
+<div class="field"><label>������ *</label><input name="unit" value="<?php echo e(old('unit',$product->unit ?? '����')); ?>" required placeholder="���� / ���� / ���"></div>
+<div class="field"><label>��� ������� *</label><input type="number" name="cost_price" min="0" step="0.01" value="<?php echo e(old('cost_price',$product->cost_price ?? '0.00')); ?>" required></div>
+<div class="field"><label>��� ����� *</label><input type="number" name="selling_price" min="0" step="0.01" value="<?php echo e(old('selling_price',$product->selling_price ?? '0.00')); ?>" required></div>
+<div class="field"><label>������ ������� *</label><input type="number" name="quantity" min="0" step="1" value="<?php echo e(old('quantity',$product->quantity ?? 0)); ?>" required></div>
+<div class="field"><label>�� ������� ������� *</label><input type="number" name="min_stock" min="0" step="1" value="<?php echo e(old('min_stock',$product->min_stock ?? 5)); ?>" required></div>
+<div class="field"><label>������</label><select name="is_active"><option value="1" <?php if(old('is_active',$product->is_active ?? true)): echo 'selected'; endif; ?>>���</option><option value="0" <?php if(!old('is_active',$product->is_active ?? true)): echo 'selected'; endif; ?>>����</option></select></div>
+<div class="field" style="grid-column:1/-1"><label>�����</label><textarea name="description" rows="3"><?php echo e(old('description',$product->description ?? '')); ?></textarea></div>
+</div>
+<?php /**PATH C:\Laravel\Supermarket-Laravel12\resources\views\products\_form.blade.php ENDPATH**/ ?>

@@ -1,0 +1,1 @@
+<div class="form-grid"><div class="field"><label>��� ����� *</label><input name="name" value="{{ old('name', $category->name ?? '') }}" required maxlength="120" placeholder="����: ���� ������"></div><div class="field"><label>�����</label><textarea name="description" rows="3" placeholder="��� �������">{{ old('description', $category->description ?? '') }}</textarea></div></div>

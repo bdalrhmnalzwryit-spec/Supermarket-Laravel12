@@ -1,0 +1,2 @@
+<div class="form-grid"><div class="field"><label>��� ����� *</label><input name="name" value="<?php echo e(old('name', $category->name ?? '')); ?>" required maxlength="120" placeholder="����: ���� ������"></div><div class="field"><label>�����</label><textarea name="description" rows="3" placeholder="��� �������"><?php echo e(old('description', $category->description ?? '')); ?></textarea></div></div>
+<?php /**PATH C:\Laravel\Supermarket-Laravel12\resources\views\categories\_form.blade.php ENDPATH**/ ?>

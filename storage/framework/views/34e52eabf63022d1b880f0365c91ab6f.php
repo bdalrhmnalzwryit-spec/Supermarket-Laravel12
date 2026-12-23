@@ -1,0 +1,10 @@
+<?php $__env->startSection('title', 'الموردون'); ?>
+<?php $__env->startSection('content'); ?>
+<div class="page-head"><div><h1>الموردون</h1><div class="muted">بيانات التواصل مع موردي المتجر.</div></div><a class="btn" href="<?php echo e(route('suppliers.create')); ?>">+ إضافة مورد</a></div>
+<div class="card"><form method="get" action="<?php echo e(route('suppliers.index')); ?>" class="toolbar"><input name="q" value="<?php echo e(request('q')); ?>" placeholder="ابحث بالاسم أو رقم الهاتف" aria-label="بحث عن مورد"><button class="btn" type="submit">بحث</button><a class="btn secondary" href="<?php echo e(route('suppliers.index')); ?>">مسح</a></form>
+<div class="table-wrap"><table><thead><tr><th>اسم المورد</th><th>الهاتف</th><th>البريد الإلكتروني</th><th>العنوان</th><th>الإجراءات</th></tr></thead><tbody>
+<?php $__empty_1 = true; $__currentLoopData = $suppliers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $supplier): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><tr><td><strong><?php echo e($supplier->name); ?></strong></td><td><?php echo e($supplier->phone ?? '—'); ?></td><td><?php echo e($supplier->email ?? '—'); ?></td><td><?php echo e($supplier->address ?? '—'); ?></td><td><div class="toolbar"><a class="btn secondary" href="<?php echo e(route('suppliers.edit',$supplier)); ?>">تعديل</a><form method="post" action="<?php echo e(route('suppliers.destroy',$supplier)); ?>" onsubmit="return confirm('هل تريد حذف المورد؟')"><?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?><button class="btn danger" type="submit">حذف</button></form></div></td></tr>
+<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><tr><td colspan="5" class="empty">لا يوجد موردون مطابقون.</td></tr><?php endif; ?>
+</tbody></table></div><div class="pagination"><?php echo e($suppliers->links()); ?></div></div>
+<?php $__env->stopSection(); ?>
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Laravel\Supermarket-Laravel12\resources\views\suppliers\index.blade.php ENDPATH**/ ?>

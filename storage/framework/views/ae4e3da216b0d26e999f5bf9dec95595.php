@@ -1,0 +1,9 @@
+<?php $__env->startSection('title', 'المبيعات'); ?>
+<?php $__env->startSection('content'); ?>
+<div class="page-head"><div><h1>المبيعات</h1><div class="muted">سجل فواتير البيع المسجلة.</div></div><?php if(in_array(auth()->user()->role,['admin','cashier'],true)): ?><a class="btn" href="<?php echo e(route('sales.create')); ?>">+ عملية بيع</a><?php endif; ?></div>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>رقم الفاتورة</th><th>التاريخ</th><th>العميل</th><th>الإجمالي</th><th>المدفوع</th><th>الحالة</th><th>التفاصيل</th></tr></thead><tbody>
+<?php $__empty_1 = true; $__currentLoopData = $sales; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $sale): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><tr><td><strong><?php echo e($sale->invoice_number); ?></strong></td><td><?php echo e($sale->sold_at->format('Y-m-d H:i')); ?></td><td><?php echo e($sale->customer?->name ?? 'عميل نقدي'); ?></td><td><?php echo e(number_format($sale->total,2)); ?></td><td><?php echo e(number_format($sale->paid_amount,2)); ?></td><td><span class="badge <?php echo e($sale->payment_status === 'paid' ? 'good' : 'warn'); ?>"><?php echo e(['paid'=>'مدفوعة','partial'=>'مدفوعة جزئياً','unpaid'=>'غير مدفوعة'][$sale->payment_status] ?? 'غير محدد'); ?></span></td><td><a class="btn secondary" href="<?php echo e(route('sales.show',$sale)); ?>">عرض الفاتورة</a></td></tr>
+<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><tr><td colspan="7" class="empty">لا توجد فواتير بيع مسجلة.</td></tr><?php endif; ?>
+</tbody></table></div><div class="pagination"><?php echo e($sales->links()); ?></div></div>
+<?php $__env->stopSection(); ?>
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Laravel\Supermarket-Laravel12\resources\views\sales\index.blade.php ENDPATH**/ ?>

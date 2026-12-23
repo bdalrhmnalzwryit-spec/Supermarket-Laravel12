@@ -1,0 +1,10 @@
+<?php $__env->startSection('title', 'الأقسام'); ?>
+<?php $__env->startSection('content'); ?>
+<div class="page-head"><div><h1>الأقسام</h1><div class="muted">تنظيم المنتجات حسب أقسام المتجر.</div></div><a class="btn" href="<?php echo e(route('categories.create')); ?>">+ إضافة قسم</a></div>
+<div class="card"><form method="get" action="<?php echo e(route('categories.index')); ?>" class="toolbar"><input name="q" value="<?php echo e(request('q')); ?>" placeholder="ابحث عن قسم" aria-label="بحث عن قسم"><button class="btn" type="submit">بحث</button><a class="btn secondary" href="<?php echo e(route('categories.index')); ?>">مسح</a></form>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>اسم القسم</th><th>عدد المنتجات</th><th>الوصف</th><th>الإجراءات</th></tr></thead><tbody>
+<?php $__empty_1 = true; $__currentLoopData = $categories; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><tr><td><?php echo e($category->id); ?></td><td><strong><?php echo e($category->name); ?></strong></td><td><?php echo e($category->products_count); ?></td><td><?php echo e($category->description ?: '—'); ?></td><td><div class="toolbar"><a class="btn secondary" href="<?php echo e(route('categories.edit',$category)); ?>">تعديل</a><form method="post" action="<?php echo e(route('categories.destroy',$category)); ?>" onsubmit="return confirm('سيُزال ارتباط المنتجات بالقسم. هل تريد المتابعة؟')"><?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?><button class="btn danger" type="submit">حذف</button></form></div></td></tr>
+<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><tr><td colspan="5" class="empty">لا توجد أقسام مطابقة.</td></tr><?php endif; ?>
+</tbody></table></div><div class="pagination"><?php echo e($categories->links()); ?></div></div>
+<?php $__env->stopSection(); ?>
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Laravel\Supermarket-Laravel12\resources\views\categories\index.blade.php ENDPATH**/ ?>

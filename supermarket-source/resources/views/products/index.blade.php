@@ -1,0 +1,10 @@
+@extends('layouts.app')
+@section('title','��������')
+@section('content')
+<div class="page-head"><div><h1>�������� ��������</h1><div class="muted">����� ������� �������� ���������</div></div><a class="btn" href="{{ route('products.create') }}">+ ����� ����</a></div>
+<div class="card"><div class="toolbar" style="margin-bottom:14px"><form method="GET"><input name="q" value="{{ request('q') }}" placeholder="��� ������ �� SKU �� ��������"><select name="category_id" style="max-width:190px"><option value="">�� �������</option>@foreach($categories as $category)<option value="{{ $category->id }}" @selected(request('category_id')==$category->id)>{{ $category->name }}</option>@endforeach</select><button class="btn secondary">�����</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>������</th><th>�����</th><th>SKU</th><th>��� �������</th><th>��� �����</th><th>�������</th><th>������</th><th>���������</th></tr></thead><tbody>
+@forelse($products as $product)<tr><td><strong>{{ $product->name }}</strong><div class="muted">{{ $product->barcode ?: '���� ������' }}</div></td><td>{{ $product->category?->name ?? '�' }}</td><td>{{ $product->sku ?: '�' }}</td><td>{{ number_format($product->cost_price,2) }}</td><td>{{ number_format($product->selling_price,2) }}</td><td><span class="badge {{ $product->isLowStock()?'danger':'good' }}">{{ $product->quantity }} {{ $product->unit }}</span></td><td><span class="badge {{ $product->is_active?'good':'warn' }}">{{ $product->is_active?'���':'����' }}</span></td><td><div class="actions"><a class="btn small secondary" href="{{ route('products.edit',$product) }}">�����</a><form class="inline" method="POST" action="{{ route('products.destroy',$product) }}" onsubmit="return confirm('�� ���� ��� �����̿')">@csrf @method('DELETE')<button class="btn small danger">���</button></form></div></td></tr>
+@empty<tr><td colspan="8" class="empty">�� ���� ������ ������.</td></tr>@endforelse
+</tbody></table></div><div class="pagination">{{ $products->links() }}</div></div>
+@endsection
